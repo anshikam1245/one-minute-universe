@@ -1,0 +1,504 @@
+/* =============================================================
+   ONE MINUTE UNIVERSE — style.css
+   Cinematic cosmic aesthetic.
+   Font stack: Cormorant Garamond (display) + Raleway (UI)
+   Color palette: deep void blacks, lunar whites, dim gold accents
+   ============================================================= */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --void:        #000000;
+  --deep-space:  #050810;
+  --star-white:  #e8eaf0;
+  --lunar-glow:  #c8ccdd;
+  --dim-gold:    #a89060;
+  --cold-blue:   #3a4a70;
+  --plasma-amber:#d4824a;
+  --ring-color:  rgba(200, 204, 221, 0.55);
+  --ring-track:  rgba(255, 255, 255, 0.06);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Raleway', Helvetica, sans-serif;
+
+  --transition-slow:  1.8s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med:   0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast:  0.35s ease;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--star-white);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+/* ---------- Custom cursor: crosshair feels cosmic ---------- */
+body { cursor: crosshair; }
+button { cursor: pointer; }
+
+/* =============================================================
+   SCREEN SYSTEM
+   All screens stack in the same position.
+   Visibility controlled via .active class and JS transitions.
+   ============================================================= */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-slow);
+  z-index: 0;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+  z-index: 10;
+}
+
+/* Canvases fill their parent screen */
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =============================================================
+   SCREEN 1: OPENING
+   ============================================================= */
+
+/* Text content layered above canvas */
+.opening-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.opening-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--star-white);
+  opacity: 0;
+  animation: textReveal 2.2s 1.2s forwards ease-out;
+  line-height: 1.3;
+}
+
+.opening-sub {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.35rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  color: var(--lunar-glow);
+  opacity: 0;
+  animation: textReveal 2.2s 2.4s forwards ease-out;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Universe Selector ---------- */
+.universe-selector {
+  position: relative;
+  z-index: 2;
+  margin-top: 3.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.universe-selector.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.universe-selector.hidden {
+  pointer-events: none;
+}
+
+.selector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 860px;
+  padding: 0 1.5rem;
+}
+
+/* Responsive: collapse to 2-col on small screens */
+@media (max-width: 680px) {
+  .selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .selector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Universe Cards ---------- */
+.universe-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 204, 221, 0.1);
+  border-radius: 6px;
+  padding: 1.1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--lunar-glow);
+  text-align: center;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    color var(--transition-fast);
+  outline: none;
+  /* stagger reveal animation */
+  opacity: 0;
+  animation: cardReveal 0.6s forwards ease-out;
+}
+
+/* Each card gets a slightly delayed reveal */
+.universe-card:nth-child(1) { animation-delay: 0.05s; }
+.universe-card:nth-child(2) { animation-delay: 0.12s; }
+.universe-card:nth-child(3) { animation-delay: 0.19s; }
+.universe-card:nth-child(4) { animation-delay: 0.26s; }
+.universe-card:nth-child(5) { animation-delay: 0.33s; }
+.universe-card:nth-child(6) { animation-delay: 0.40s; }
+.universe-card:nth-child(7) { animation-delay: 0.47s; }
+
+.universe-card:hover,
+.universe-card:focus-visible {
+  background: rgba(168, 144, 96, 0.09);
+  border-color: rgba(168, 144, 96, 0.38);
+  color: var(--star-white);
+  transform: translateY(-3px);
+}
+
+.universe-card:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+/* Selected state: persists after click until restart */
+.universe-card.selected {
+  background: rgba(168, 144, 96, 0.12);
+  border-color: rgba(168, 144, 96, 0.5);
+  color: var(--star-white);
+}
+
+.card-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.card-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--star-white);
+}
+
+.card-desc {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(200, 204, 221, 0.5);
+  line-height: 1.4;
+}
+
+/* =============================================================
+   SCREEN 2: UNIVERSE EXPERIENCE
+   ============================================================= */
+
+/* ---------- Timer Ring (top-right corner) ---------- */
+#timer-ring-container {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.6rem;
+  width: 48px;
+  height: 48px;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#timer-ring-container.visible {
+  opacity: 1;
+}
+
+#timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start arc at top */
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 2.5;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--ring-color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  /* Circumference of r=34 circle: 2*PI*34 ≈ 213.63 */
+  stroke-dasharray: 213.63;
+  stroke-dashoffset: 0;
+  transition: stroke var(--transition-slow);
+}
+
+/* ---------- Universe Label ---------- */
+.universe-label {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(200, 204, 221, 0.3);
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.universe-label.visible {
+  opacity: 1;
+}
+
+/* ---------- Interaction hint ---------- */
+.interaction-hint {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 100;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(200, 204, 221, 0.18);
+  z-index: 5;
+  opacity: 0;
+  animation: hintFade 4s 3s forwards ease;
+}
+
+/* =============================================================
+   SCREEN 3: ENDING
+   ============================================================= */
+
+#screen-ending {
+  background: var(--void);
+}
+
+.ending-content {
+  text-align: center;
+  z-index: 2;
+}
+
+.ending-line-1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--star-white);
+  opacity: 0;
+  animation: textReveal 2.5s 0.5s forwards ease-out;
+}
+
+.ending-line-2 {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  color: var(--lunar-glow);
+  opacity: 0;
+  animation: textReveal 2.5s 1.8s forwards ease-out;
+  margin-top: 0.65rem;
+}
+
+.restart-btn {
+  display: inline-block;
+  margin-top: 3rem;
+  padding: 0.65rem 2.2rem;
+  background: transparent;
+  border: 1px solid rgba(200, 204, 221, 0.22);
+  border-radius: 3px;
+  color: rgba(200, 204, 221, 0.55);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: textReveal 1.8s 3.5s forwards ease-out;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.restart-btn:hover {
+  border-color: rgba(168, 144, 96, 0.5);
+  color: var(--dim-gold);
+  background: rgba(168, 144, 96, 0.05);
+}
+
+/* =============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================= */
+
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hintFade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* =============================================================
+   FULLSCREEN IMMERSIVE MODE
+   ============================================================= */
+
+/* ---------- Enter Experience Button (on selection screen) ---------- */
+.enter-experience-container {
+  text-align: center;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.enter-experience-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.enter-experience-container.hidden {
+  pointer-events: none;
+}
+
+.enter-experience-btn {
+  display: inline-block;
+  padding: 0.75rem 2.8rem;
+  background: transparent;
+  border: 1px solid rgba(168, 144, 96, 0.45);
+  border-radius: 3px;
+  color: var(--dim-gold);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.enter-experience-btn:hover {
+  background: rgba(168, 144, 96, 0.1);
+  border-color: rgba(168, 144, 96, 0.75);
+  color: #c8a870;
+  transform: translateY(-2px);
+}
+
+.enter-experience-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.enter-experience-sub {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: rgba(200, 204, 221, 0.3);
+}
+
+/* ---------- ESC Hint (inside universe screen) ---------- */
+.esc-hint {
+  position: absolute;
+  top: 1.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 100;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(200, 204, 221, 0.2);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  animation: hintFade 5s 2s forwards ease;
+}
+
+.esc-hint.hidden {
+  display: none;
+}
+
+/* Ensure the document fills the screen in fullscreen context */
+:fullscreen body,
+:-webkit-full-screen body,
+:-moz-full-screen body,
+:-ms-fullscreen body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =============================================================
+   UTILITY
+   ============================================================= */
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

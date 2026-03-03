@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="One Minute Universe — a cinematic 60-second web experience. Choose a cosmic perspective and witness the universe unfold before it fades." />
+
+  <!-- Open Graph / Social Preview Tags -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="One Minute Universe" />
+  <meta property="og:description" content="A cinematic 60-second web experience. Choose a cosmic perspective and witness the universe." />
+  <meta property="og:image"       content="og-preview.png" />
+  <meta property="og:url"         content="https://oneminuteuniverse.netlify.app" />
+
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="One Minute Universe" />
+  <meta name="twitter:description" content="60 seconds. One cosmic view. A moment you cannot rewind." />
+  <meta name="twitter:image"       content="og-preview.png" />
+
+  <title>One Minute Universe</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+
+  <!-- Google Fonts: cinematic pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Raleway:wght@100;300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       SCREEN 1: OPENING
+       Fade-in with ambient particles + intro text
+  ============================================== -->
+  <section id="screen-opening" class="screen active">
+    <canvas id="canvas-opening"></canvas>
+
+    <div class="opening-content">
+      <p class="opening-tagline">You have one minute.</p>
+      <p class="opening-sub">Choose how you wish to witness it.</p>
+    </div>
+
+    <!-- Universe Selection Cards -->
+    <div id="universe-selector" class="universe-selector hidden">
+
+      <!-- Fullscreen entry button: appears after a card is selected -->
+      <div id="enter-experience-container" class="enter-experience-container hidden">
+        <button id="btn-enter-experience" class="enter-experience-btn">Enter Experience</button>
+        <p class="enter-experience-sub">Fullscreen immersive mode</p>
+      </div>
+
+      <div class="selector-grid">
+
+        <button class="universe-card" data-universe="moon">
+          <span class="card-icon">&#9681;</span>
+          <span class="card-label">Moon</span>
+          <span class="card-desc">Drifting clouds and ancient glow</span>
+        </button>
+
+        <button class="universe-card" data-universe="sun">
+          <span class="card-icon">&#9728;</span>
+          <span class="card-label">Sun</span>
+          <span class="card-desc">Plasma storms at the edge of light</span>
+        </button>
+
+        <button class="universe-card" data-universe="milkyway">
+          <span class="card-icon">&#10022;</span>
+          <span class="card-label">Milky Way</span>
+          <span class="card-desc">Dense star field parallax drift</span>
+        </button>
+
+        <button class="universe-card" data-universe="solarsystem">
+          <span class="card-icon">&#8857;</span>
+          <span class="card-label">Solar System</span>
+          <span class="card-desc">Orbiting planets in slow procession</span>
+        </button>
+
+        <button class="universe-card" data-universe="earthorbit">
+          <span class="card-icon">&#8853;</span>
+          <span class="card-label">Earth Orbit</span>
+          <span class="card-desc">The pale blue dot, turning</span>
+        </button>
+
+        <button class="universe-card" data-universe="constellations">
+          <span class="card-icon">&#10023;</span>
+          <span class="card-label">Constellations</span>
+          <span class="card-desc">Ancient shapes written in light</span>
+        </button>
+
+        <button class="universe-card" data-universe="galaxycluster">
+          <span class="card-icon">&#8943;</span>
+          <span class="card-label">Galaxy Cluster</span>
+          <span class="card-desc">Galaxies drifting through deep time</span>
+        </button>
+
+      </div>
+    </div><!-- /.universe-selector -->
+  </section>
+
+  <!-- =============================================
+       SCREEN 2: UNIVERSE EXPERIENCE (60 seconds)
+  ============================================== -->
+  <section id="screen-universe" class="screen">
+    <canvas id="canvas-universe"></canvas>
+
+    <!-- Subtle emotional timer: a shrinking arc, no numbers -->
+    <div id="timer-ring-container">
+      <svg id="timer-ring" viewBox="0 0 80 80">
+        <circle class="ring-track" cx="40" cy="40" r="34" />
+        <circle id="ring-progress" class="ring-progress" cx="40" cy="40" r="34" />
+      </svg>
+    </div>
+
+    <!-- Current universe label (fades in) -->
+    <div id="universe-label" class="universe-label"></div>
+
+    <!-- Subtle instruction hint -->
+    <p id="interaction-hint" class="interaction-hint">move &middot; click</p>
+
+    <!-- ESC hint: shown only in fullscreen mode -->
+    <p id="esc-hint" class="esc-hint hidden">Press ESC to exit</p>
+  </section>
+
+  <!-- =============================================
+       SCREEN 3: ENDING
+  ============================================== -->
+  <section id="screen-ending" class="screen">
+    <div class="ending-content">
+      <p class="ending-line-1">Every moment passes.</p>
+      <p class="ending-line-2">Thank you for being here.</p>
+      <button id="btn-restart" class="restart-btn">Enter again</button>
+    </div>
+  </section>
+
+  <!-- Scripts (order matters) -->
+  <script src="universe.js"></script>
+  <script src="scenes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
